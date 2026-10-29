@@ -451,7 +451,7 @@ export default function DataIntegrationHubPage() {
                   Regional Partner Intake Portal • PT Sawit Subang Bio-Industri
                 </h2>
                 <span className="text-[9.5px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-900 uppercase">
-                  Mitra Kawasan
+                  Regional Partner
                 </span>
               </div>
               <p className="text-[12px] text-emerald-800 mt-0.5">
@@ -1001,7 +1001,7 @@ export default function DataIntegrationHubPage() {
             >
               <option value="all">All Verification States</option>
               {isPartner && (
-                <option value="my_facility">My Facility Streams (Mitra)</option>
+                <option value="my_facility">My Facility Streams (Partner)</option>
               )}
               <option value="verified">Verified</option>
               <option value="pending survey">Pending Survey</option>

@@ -56,7 +56,7 @@ export function Header() {
             {/* Role Context Pill: visible on xl screens, hidden below 1280px to prevent crowding */}
             {isPartner && (
               <span className="hidden xl:inline-flex items-center gap-1 text-[9.5px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
                 <span className="max-w-[150px] truncate">
                   Partner: {currentUser?.displayName || "PT Sawit Subang"}
                 </span>

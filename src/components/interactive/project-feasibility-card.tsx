@@ -188,7 +188,7 @@ export function ProjectFeasibilityCard() {
         {/* Protection Health Pill */}
         <div className="p-2 sm:p-2.5 rounded-xl bg-emerald-50/90 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 text-[11px] sm:text-[11.5px]">
           <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+            <div className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
             <span className="text-emerald-950 font-bold">
               Resilience Index: Protected
             </span>

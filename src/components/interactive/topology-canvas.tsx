@@ -633,7 +633,7 @@ export function TopologyCanvas({ currentCase, scenario }: TopologyCanvasProps) {
                   <GripHorizontal className="w-3 h-3 text-emerald-600" />
                   Gap Recovery Node
                 </span>
-                <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
               </div>
               <h5 className="text-[13px] font-bold text-emerald-950 leading-tight">
                 Agri-Wholesale Mandi Waste

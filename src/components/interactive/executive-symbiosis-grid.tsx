@@ -425,7 +425,6 @@ export function ExecutiveSymbiosisGrid() {
                     fill="none"
                     stroke="#2c7a4b"
                     strokeWidth="2.5"
-                    className="animate-pulse"
                     markerEnd="url(#marker-arrow-green)"
                   />
                   <g transform={`translate(${p.labelX - 52}, ${p.labelY - 11})`}>
@@ -463,7 +462,6 @@ export function ExecutiveSymbiosisGrid() {
                     stroke="#f59e0b"
                     strokeWidth="2.5"
                     strokeDasharray="5 3"
-                    className="animate-pulse"
                     markerEnd="url(#marker-arrow-amber)"
                   />
                   <g transform={`translate(${p.labelX - 58}, ${p.labelY - 11})`}>
@@ -817,9 +815,6 @@ export function ExecutiveSymbiosisGrid() {
           {/* Header */}
           <div className="pb-2.5 border-b border-slate-100">
             <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
-              <span className="px-2 sm:px-2.5 py-0.5 rounded-full bg-[#2c7a4b] text-white text-[9.5px] sm:text-[10px] font-bold font-mono tracking-wide uppercase">
-                ECOSYSTEM INTERVENTION BLUEPRINT
-              </span>
               <span className="text-[10.5px] sm:text-[11px] text-[#2c7a4b] font-bold">
                 Capacity Gap Closure
               </span>
@@ -863,8 +858,8 @@ export function ExecutiveSymbiosisGrid() {
 
           {/* 4-Step Valorization Waterfall Flow */}
           <div className="space-y-1.5 mt-3">
-            <span className="text-[10px] uppercase font-bold text-slate-400 font-mono tracking-wider block">
-              4-STEP EMPIRICAL VALUE PIPELINE
+            <span className="text-[11px] font-semibold text-slate-500 block">
+              4-Step Empirical Value Pipeline
             </span>
 
             {/* Step 1 */}

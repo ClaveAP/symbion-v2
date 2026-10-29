@@ -53,7 +53,7 @@ export default function ImpactPage() {
       {isPartner && (
         <div className="p-3.5 rounded-xl bg-emerald-50/90 border border-emerald-200 text-emerald-950 flex flex-wrap items-center justify-between gap-3 text-[12px] shadow-xs">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
+            <span className="flex h-2 w-2 rounded-full bg-emerald-600 shrink-0" />
             <span>
               <strong>Regional Partner ESG & Carbon Audit:</strong> Avoided fossil emissions (1,685 tCO₂e/yr) generated through PT Sawit Subang organic diversion are certified under ISO 14064 for green credit and carbon taxation offsets.
             </span>
@@ -67,7 +67,7 @@ export default function ImpactPage() {
       {isAdmin && (
         <div className="p-3.5 rounded-xl bg-slate-900 text-white border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-[12px] shadow-xs">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="flex h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
             <span>
               <strong>Estate Administrator Macro-Economic Valuation:</strong> System-wide gross circular yields consolidated across all participating industrial nodes with live conversions for international investment benchmarks (MYR / IDR / USD).
             </span>

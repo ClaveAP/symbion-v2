@@ -39,10 +39,10 @@ export function formatCurrency(
 
     if (currency === "IDR") {
       if (amount >= 1_000_000_000) {
-        return `Rp ${(amount / 1_000_000_000).toFixed(2)} Miliar`;
+        return `Rp ${(amount / 1_000_000_000).toFixed(2)}B`;
       }
       if (amount >= 1_000_000) {
-        return `Rp ${(amount / 1_000_000).toFixed(1)} Juta`;
+        return `Rp ${(amount / 1_000_000).toFixed(1)}M`;
       }
       return `Rp ${Math.round(amount).toLocaleString()}`;
     }

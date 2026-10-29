@@ -82,14 +82,31 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col justify-between bg-slate-50/90 text-slate-900 font-sans selection:bg-emerald-100 selection:text-emerald-900 overflow-x-hidden">
-      {/* Background decorative eco circular ambient glows */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-emerald-200/30 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 -right-32 w-[28rem] h-[28rem] bg-emerald-200/25 rounded-full blur-3xl" />
-        <div className="absolute -bottom-24 left-1/3 w-80 h-80 bg-teal-100/30 rounded-full blur-2xl" />
-        {/* Soft dot grid pattern overlay */}
-        <div className="absolute inset-0 bg-[radial-gradient(#94a3b8_1px,transparent_1px)] [background-size:24px_24px] opacity-25" />
+    <div className="relative min-h-screen flex flex-col justify-between bg-[#f8fafc] text-slate-900 font-sans selection:bg-[#2c7a4b] selection:text-white overflow-x-hidden">
+      {/* Crisp Minimal Architectural Engineering Grid Surface */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-[#f8fafc]">
+        {/* Precision linear grid (48px technical modules) */}
+        <div
+          className="absolute inset-0 opacity-[0.035]"
+          style={{
+            backgroundImage: `
+              linear-gradient(to right, #0f172a 1px, transparent 1px),
+              linear-gradient(to bottom, #0f172a 1px, transparent 1px)
+            `,
+            backgroundSize: "48px 48px",
+          }}
+        />
+
+        {/* Structural architectural alignment axes */}
+        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent opacity-60" />
+        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent opacity-60" />
+
+        {/* Technical coordinate & telemetry watermarks */}
+        <div className="hidden lg:flex justify-between items-center px-10 py-3 absolute top-20 inset-x-0 text-[10px] font-mono text-slate-400 select-none tracking-widest uppercase">
+          <span>SYS_ID: SYMBION-IS-DSS-V2.0</span>
+          <span>CLUSTER AXIS: JHIRI &amp; GADARWARA NODES</span>
+          <span>COMPLIANCE: I-SINERGIE 2026 STANDARD</span>
+        </div>
       </div>
 
       {/* ================================================================= */}
@@ -121,7 +138,7 @@ export default function LoginPage() {
         {/* Right Status & Support Links */}
         <div className="flex items-center gap-2.5 sm:gap-5 text-xs font-medium">
           <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 backdrop-blur-xs border border-slate-200 text-slate-700 shadow-2xs font-mono text-[11px]">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0 inline-block" />
             <span>System Operational (v2.0)</span>
           </div>
 
@@ -307,9 +324,9 @@ export default function LoginPage() {
           {/* Right Column: Brand Showcase with Official Logo & Impact      */}
           {/* ------------------------------------------------------------- */}
           <div className="md:col-span-5 bg-gradient-to-br from-[#072416] via-[#0e3b25] to-[#092215] p-6 sm:p-9 lg:p-10 text-white flex flex-col justify-between relative overflow-hidden">
-            {/* Ambient background glows */}
-            <div className="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none" />
-            <div className="absolute -left-12 -bottom-12 w-52 h-52 rounded-full bg-teal-400/15 blur-3xl pointer-events-none" />
+            {/* Crisp structural corner accents */}
+            <div className="absolute top-0 right-0 w-32 h-32 border-t border-r border-white/10 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-32 h-32 border-b border-l border-white/10 pointer-events-none" />
 
             <div className="relative z-10">
               {/* Logo Inside Side Banner */}

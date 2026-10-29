@@ -10,7 +10,7 @@ export interface UserProfile {
   email: string;
   role: UserRole;
   roleLabel: "Regional Partner" | "Estate Administrator";
-  roleSubtitle: "Mitra Kawasan" | "Admin Pengelola";
+  roleSubtitle: "Industrial Partner" | "Cluster Authority";
   organization: string;
   facilityScope: string;
   accessTier: string;
@@ -34,7 +34,7 @@ export const DEMO_PROFILES: Record<UserRole, UserProfile> = {
     email: "partner.subang@symbion.eco",
     role: "regional_partner",
     roleLabel: "Regional Partner",
-    roleSubtitle: "Mitra Kawasan",
+    roleSubtitle: "Industrial Partner",
     organization: "PT Sawit Subang Bio-Industri",
     facilityScope: "Subang Smartpolitan Axis (POME & Biomass)",
     accessTier: "Tier-1 Industrial Partner",
@@ -61,7 +61,7 @@ export const DEMO_PROFILES: Record<UserRole, UserProfile> = {
     email: "admin.estate@symbion.eco",
     role: "estate_administrator",
     roleLabel: "Estate Administrator",
-    roleSubtitle: "Admin Pengelola",
+    roleSubtitle: "Cluster Authority",
     organization: "Central Industrial Symbiosis Authority",
     facilityScope: "All Regional Clusters (Root Authority)",
     accessTier: "System Administrator (Level 3)",
@@ -162,7 +162,7 @@ export function parseUserCredentials(
     email,
     role,
     roleLabel: isPartner ? "Regional Partner" : "Estate Administrator",
-    roleSubtitle: isPartner ? "Mitra Kawasan" : "Admin Pengelola",
+    roleSubtitle: isPartner ? "Industrial Partner" : "Cluster Authority",
     organization: defaultOrg,
     facilityScope: isPartner
       ? "Subang Smartpolitan Axis (POME & Biomass)"

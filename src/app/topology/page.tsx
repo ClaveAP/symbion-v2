@@ -43,10 +43,10 @@ export default function TopologyPage() {
         <div className="flex flex-wrap items-center gap-2 font-mono text-[10.5px] sm:text-[11px] w-full sm:w-auto">
           <span className="flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold border border-slate-200">
             <Move className="w-3.5 h-3.5 text-primary" />
-            <span>DRAGGABLE NODES</span>
+            <span>Draggable nodes</span>
           </span>
           <span className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-emerald-50 text-emerald-800 font-bold border border-emerald-200">
-            MASS BALANCE: 100% BALANCED
+            Mass balance: 100% balanced
           </span>
         </div>
       </div>
@@ -55,7 +55,7 @@ export default function TopologyPage() {
       {isPartner && (
         <div className="p-3 sm:p-3.5 rounded-xl bg-emerald-50/90 border border-emerald-200 text-emerald-950 flex flex-wrap items-center justify-between gap-2.5 text-[11.5px] sm:text-[12px] shadow-xs">
           <div className="flex items-start sm:items-center gap-2.5">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-600 animate-pulse mt-1 sm:mt-0 shrink-0" />
+            <span className="flex h-2 w-2 rounded-full bg-emerald-600 mt-1 sm:mt-0 shrink-0" />
             <span>
               <strong>Regional Partner Inflow Active:</strong> PT Sawit Subang node is currently routing 5,000 m³/mo POME & 800 t/mo EFB to the Central Digester Hub. Mass balance equilibrium is sustained at 100%.
             </span>
@@ -69,7 +69,7 @@ export default function TopologyPage() {
       {isAdmin && (
         <div className="p-3 sm:p-3.5 rounded-xl bg-slate-900 text-white border border-slate-800 flex flex-wrap items-center justify-between gap-2.5 text-[11.5px] sm:text-[12px] shadow-xs">
           <div className="flex items-start sm:items-center gap-2.5">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse mt-1 sm:mt-0 shrink-0" />
+            <span className="flex h-2 w-2 rounded-full bg-emerald-400 mt-1 sm:mt-0 shrink-0" />
             <span>
               <strong>Estate Administrator Master Graph:</strong> Full bipartite flow routing enabled across upstream generators, anaerobic digesters, and industrial off-take sinks.
             </span>
@@ -94,8 +94,8 @@ export default function TopologyPage() {
               Industrial Nodes & Stream Attribution Registry
             </h2>
           </div>
-          <span className="text-[11px] font-mono text-slate-500 font-semibold">
-            MASS BALANCE INTEGRITY CHECK
+          <span className="text-[11px] font-mono text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-medium">
+            Mass balance verified
           </span>
         </div>
 

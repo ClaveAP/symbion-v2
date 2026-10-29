@@ -35,7 +35,7 @@ export default function MethodologyPage() {
       category: "DATA INTEGRATION",
       code: "DATA",
       title: "Data Collection & Multi-Tier Integration",
-      indoBox: "Pengumpulan dan Integrasi Data",
+      flowchartLabel: "Data Collection & Multi-Tier Integration",
       isAiPillar: false,
       codeBadge: "bg-amber-100 text-amber-800 border-amber-300",
       badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
@@ -48,7 +48,7 @@ export default function MethodologyPage() {
       category: "KNOWLEDGE GRAPH",
       code: "KG",
       title: "Knowledge Graph (KG) Ecosystem Modeling",
-      indoBox: "Pemodelan Ekosistem Industri — KG",
+      flowchartLabel: "Industrial Ecosystem Modeling (KG)",
       isAiPillar: true,
       codeBadge: "bg-sky-100 text-sky-800 border-sky-300",
       badgeClass: "bg-sky-50 text-sky-800 border-sky-200",
@@ -61,7 +61,7 @@ export default function MethodologyPage() {
       category: "DIAGNOSTIC ENGINE",
       code: "GAP",
       title: "Supply-Demand & Compatibility Gap Analysis",
-      indoBox: "Analisis Supply-Demand dan Kompatibilitas",
+      flowchartLabel: "Supply-Demand & Compatibility Analysis",
       isAiPillar: false,
       codeBadge: "bg-purple-100 text-purple-800 border-purple-300",
       badgeClass: "bg-purple-50 text-purple-800 border-purple-200",
@@ -74,7 +74,7 @@ export default function MethodologyPage() {
       category: "GRAPH NEURAL NET",
       code: "GNN",
       title: "Missing Industry Identification (GNN)",
-      indoBox: "Alternatif Missing Industry — GNN & Kebutuhan Pengguna",
+      flowchartLabel: "Missing Industry Identification (GNN & User Needs)",
       isAiPillar: true,
       codeBadge: "bg-indigo-100 text-indigo-800 border-indigo-300",
       badgeClass: "bg-indigo-50 text-indigo-800 border-indigo-200",
@@ -87,7 +87,7 @@ export default function MethodologyPage() {
       category: "GENETIC ALGORITHM",
       code: "GA",
       title: "Configuration Optimization (Genetic Algorithm)",
-      indoBox: "Optimasi Konfigurasi — GA",
+      flowchartLabel: "Configuration Optimization (GA)",
       isAiPillar: true,
       codeBadge: "bg-emerald-100 text-emerald-800 border-emerald-300",
       badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
@@ -100,7 +100,7 @@ export default function MethodologyPage() {
       category: "AGENT-BASED MODEL",
       code: "ABM",
       title: "Dynamic Resilience Stress Testing (ABM)",
-      indoBox: "Simulasi dan Uji Ketahanan — ABM",
+      flowchartLabel: "Dynamic Resilience Simulation (ABM)",
       isAiPillar: true,
       codeBadge: "bg-rose-100 text-rose-800 border-rose-300",
       badgeClass: "bg-rose-50 text-rose-800 border-rose-200",
@@ -113,7 +113,7 @@ export default function MethodologyPage() {
       category: "ACTIONABLE ROADMAP",
       code: "ROAD",
       title: "Symbiosis Recommendations & Policy Report",
-      indoBox: "Rekomendasi dan Laporan Simbiosis",
+      flowchartLabel: "Symbiosis Recommendations & Policy Report",
       isAiPillar: false,
       codeBadge: "bg-teal-100 text-teal-800 border-teal-300",
       badgeClass: "bg-teal-50 text-teal-800 border-teal-200",
@@ -204,7 +204,7 @@ export default function MethodologyPage() {
       {isAdmin && (
         <div className="p-3.5 rounded-xl bg-slate-900 text-white border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-[12px] shadow-xs">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="flex h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
             <span>
               <strong>Estate Administrator Decision Framework:</strong> Full access to 14 thermodynamic & economic formulas, 4 AI Pillars (Knowledge Graph, GNN, GA, ABM), and 8 Scopus/Government empirical citations.
             </span>
@@ -477,7 +477,7 @@ export default function MethodologyPage() {
                                 {step.stepNumber}. {step.title}
                               </h4>
                               <span className="text-[10.5px] font-sans italic text-slate-500 block">
-                                Flowchart Box: &ldquo;{step.indoBox}&rdquo;
+                                Flowchart Reference: &ldquo;{step.flowchartLabel}&rdquo;
                               </span>
                             </div>
                           </div>

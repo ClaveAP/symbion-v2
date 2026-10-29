@@ -177,7 +177,7 @@ export default function ExecutiveOverviewPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 mb-3 border-b border-white/15 pb-3">
               <div className="flex flex-wrap items-center gap-2 min-w-0">
                 <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold uppercase tracking-wider border border-emerald-400/30 shrink-0">
-                  MITRA KAWASAN OPERATING TELEMETRY
+                  REGIONAL INDUSTRIAL OPERATING TELEMETRY
                 </span>
                 <span className="text-[12px] text-emerald-200 truncate">
                   Node: <strong>PT Sawit Subang Bio-Industri</strong> (Subang Smartpolitan Axis)
@@ -250,11 +250,8 @@ export default function ExecutiveOverviewPage() {
           <div className="p-4 sm:p-5 rounded-2xl bg-slate-900 text-white border border-slate-800 shadow-md">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-3 border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold uppercase tracking-wider border border-emerald-400/30">
-                  CENTRAL CLUSTER GOVERNANCE (ROOT)
-                </span>
                 <span className="text-[12px] text-slate-300">
-                  Authority: <strong>Central Industrial Symbiosis Council</strong>
+                  Authority: <strong className="text-white">Central Industrial Symbiosis Council</strong>
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -573,9 +570,6 @@ export default function ExecutiveOverviewPage() {
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[11px] font-mono font-bold uppercase border border-amber-200">
-                OUTPUT SURPLUS SINK MODEL
-              </div>
               <h2 className="text-[18px] font-bold text-slate-900 tracking-tight">
                 NTPC Gadarwara Combustion Fly Ash Allocation Stream
               </h2>
@@ -594,21 +588,21 @@ export default function ExecutiveOverviewPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-              <span className="text-[10.5px] font-mono uppercase font-bold text-slate-400">Primary Generator</span>
+              <span className="text-[11px] font-semibold text-slate-500">Primary Generator</span>
               <div className="text-[16px] font-bold text-slate-900">NTPC Gadarwara STPS</div>
               <div className="text-[12px] text-slate-500 font-mono">2 × 800 MW Super-critical Boilers</div>
               <div className="text-[18px] font-mono font-bold text-slate-950 pt-2 border-t border-slate-200">1,685,000 t/yr</div>
             </div>
 
             <div className="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
-              <span className="text-[10.5px] font-mono uppercase font-bold text-sky-700">Baseline Cement Off-Take</span>
+              <span className="text-[11px] font-semibold text-sky-700">Baseline Cement Off-Take</span>
               <div className="text-[16px] font-bold text-slate-900">PPC Cement Blending</div>
               <div className="text-[12px] text-sky-800 font-mono">37.64% Baseline Absorption</div>
               <div className="text-[18px] font-mono font-bold text-sky-900 pt-2 border-t border-sky-200">634,300 t/yr</div>
             </div>
 
             <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
-              <span className="text-[10.5px] font-mono uppercase font-bold text-amber-800">Unutilized Surplus Sinks</span>
+              <span className="text-[11px] font-semibold text-amber-800">Unutilized Surplus Sinks</span>
               <div className="text-[16px] font-bold text-slate-900">Geopolymer & Civil Works</div>
               <div className="text-[12px] text-amber-900 font-mono">62.35% Surplus to Divert</div>
               <div className="text-[18px] font-mono font-bold text-amber-950 pt-2 border-t border-amber-200">1,050,700 t/yr</div>

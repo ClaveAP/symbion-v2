@@ -65,7 +65,7 @@ export default function StressTestPage() {
       {isAdmin && (
         <div className="p-3 sm:p-3.5 rounded-xl bg-slate-900 text-white border border-slate-800 flex flex-wrap items-center justify-between gap-2.5 text-[11.5px] sm:text-[12px] shadow-xs">
           <div className="flex items-start sm:items-center gap-2.5">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse mt-1 sm:mt-0 shrink-0" />
+            <span className="flex h-2 w-2 rounded-full bg-emerald-400 mt-1 sm:mt-0 shrink-0" />
             <span>
               <strong>Estate Administrator Master Sensitivity Terminal:</strong> Unrestricted network shock modeling (-80% to 0%), evaluating system-wide break-even margins, minimum digester loading rates, and secondary off-taker capacities.
             </span>

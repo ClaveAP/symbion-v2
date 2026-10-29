@@ -110,7 +110,7 @@ export function Sidebar({ isOpen, onNavigate }: SidebarProps) {
             <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-950 shadow-xs">
               <div className="flex items-center justify-between gap-1.5 mb-1">
                 <span className="inline-flex items-center gap-1 text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-700 text-white">
-                  MITRA KAWASAN
+                  REGIONAL PARTNER
                 </span>
                 <button
                   type="button"
@@ -163,7 +163,7 @@ export function Sidebar({ isOpen, onNavigate }: SidebarProps) {
             <span className="text-[10px] font-mono uppercase font-bold text-slate-400 tracking-wider">
               {isPartner ? "PARTNER OPERATING CLUSTER" : "EVALUATION CLUSTER"}
             </span>
-            <span className="w-2 h-2 rounded-full bg-[#2c7a4b] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#2c7a4b] shrink-0" />
           </div>
 
           <div className="flex flex-col gap-1 bg-slate-100/90 p-1 rounded-lg border border-slate-200/80">

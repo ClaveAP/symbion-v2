@@ -22,11 +22,17 @@ import {
   Wheat,
   Egg,
   Layers,
+  ArrowRight,
+  Gauge,
+  Activity,
+  ShieldCheck,
 } from "lucide-react";
 
 export function CarbonAccountingSummary() {
-  const { currency, scenario } = useSymbion();
+  const { currency, scenario, isJhiri, currentCase, selectedAlpha } = useSymbion();
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const alphaPct = selectedAlpha <= 1 ? Math.round(selectedAlpha * 100) : selectedAlpha;
 
   const formattedGrossValue = formatCurrency(
     scenario.grossValue[currency],
@@ -45,7 +51,7 @@ export function CarbonAccountingSummary() {
     }
   };
 
-  const handleAjukanKerjasama = () => {
+  const handleSubmitPartnership = () => {
     if (typeof window !== "undefined") {
       confetti({
         particleCount: 80,
@@ -100,18 +106,14 @@ export function CarbonAccountingSummary() {
         {/* Metric 1: Hero Green Metric */}
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-50/80 via-white to-slate-50 p-5 border border-emerald-200/80 shadow-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-start justify-between mb-3">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#2c7a4b] text-white text-[10px] font-mono uppercase tracking-wider font-bold">
-                <Sparkles className="w-3 h-3" />
-                Primary Carbon Avoidance
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[11px] font-mono uppercase text-slate-500 font-semibold tracking-wide">
+                Carbon Emissions Avoided
               </span>
               <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-[#2c7a4b]">
                 <Wind className="w-4 h-4" />
               </div>
             </div>
-            <span className="text-[11px] font-mono uppercase text-slate-400 font-medium">
-              Carbon Emissions Avoided
-            </span>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-[26px] font-extrabold text-[#2c7a4b] tracking-tight font-mono">
                 {scenario.avoidedCO2TonsYear.toLocaleString()}
@@ -132,17 +134,14 @@ export function CarbonAccountingSummary() {
         {/* Metric 2: Material Circulation */}
         <div className="rounded-2xl bg-white p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-start justify-between mb-3">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold">
-                Material Recirculation
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[11px] font-mono uppercase text-slate-500 font-semibold tracking-wide">
+                Organic Waste Diverted
               </span>
               <div className="w-8 h-8 rounded-full bg-teal-50 flex items-center justify-center text-teal-700">
                 <Recycle className="w-4 h-4" />
               </div>
             </div>
-            <span className="text-[11px] font-mono uppercase text-slate-400 font-medium">
-              Waste Diverted
-            </span>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-[26px] font-extrabold text-slate-900 tracking-tight font-mono">
                 {scenario.annualFeedstockProcessedTons.toLocaleString()}
@@ -155,7 +154,7 @@ export function CarbonAccountingSummary() {
           <div className="pt-3 flex items-center gap-2 text-slate-600">
             <Droplets className="w-4 h-4 text-teal-600 shrink-0" />
             <p className="text-[11px] leading-snug">
-              <strong className="text-slate-900 font-bold font-mono">132.5 t/day</strong> segregated wet organic waste diverted from landfills to CSTR digestion.
+              <strong className="text-slate-900 font-bold font-mono">{scenario.totalInputPerDay} t/day</strong> segregated wet organic waste diverted from landfills to CSTR digestion.
             </p>
           </div>
         </div>
@@ -163,17 +162,14 @@ export function CarbonAccountingSummary() {
         {/* Metric 3: Clean Production */}
         <div className="rounded-2xl bg-white p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-start justify-between mb-3">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold">
-                Clean Fuel Yield
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[11px] font-mono uppercase text-slate-500 font-semibold tracking-wide">
+                Compressed Biogas (CBG) Yield
               </span>
               <div className="w-8 h-8 rounded-full bg-amber-50 flex items-center justify-center text-amber-700">
                 <Zap className="w-4 h-4" />
               </div>
             </div>
-            <span className="text-[11px] font-mono uppercase text-slate-400 font-medium">
-              Compressed Biogas (CBG)
-            </span>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-[26px] font-extrabold text-slate-900 tracking-tight font-mono">
                 {scenario.cbgProductionTonsYear.toLocaleString()}
@@ -186,7 +182,7 @@ export function CarbonAccountingSummary() {
           <div className="pt-3 flex items-center gap-2 text-slate-600">
             <Home className="w-4 h-4 text-[#2c7a4b] shrink-0" />
             <p className="text-[11px] leading-snug">
-              Yields <strong className="text-slate-900 font-bold font-mono">85,800 GJ/yr</strong> clean compressed biomethane replacing fossil natural gas.
+              Yields <strong className="text-slate-900 font-bold font-mono">{(scenario.energyMJYear / 1000).toLocaleString()} GJ/yr</strong> clean compressed biomethane replacing fossil natural gas.
             </p>
           </div>
         </div>
@@ -194,17 +190,14 @@ export function CarbonAccountingSummary() {
         {/* Metric 4: Economic Value */}
         <div className="rounded-2xl bg-white p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-start justify-between mb-3">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold">
-                Commercial Off-take
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[11px] font-mono uppercase text-slate-500 font-semibold tracking-wide">
+                Annual Commercial Dividends
               </span>
               <div className="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center text-[#2c7a4b]">
                 <TrendingUp className="w-4 h-4" />
               </div>
             </div>
-            <span className="text-[11px] font-mono uppercase text-slate-400 font-medium">
-              Annual Economic Dividends
-            </span>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-[26px] font-extrabold text-[#2c7a4b] tracking-tight font-mono">
                 {formattedGrossValue}
@@ -223,101 +216,340 @@ export function CarbonAccountingSummary() {
         </div>
       </div>
 
-      {/* 3. 3-Step Circular Transformation Flow */}
+      {/* 3. Industrial Process Material & Energy Flow Strip (P&ID Specification) */}
       <div className="rounded-2xl bg-white p-6 md:p-8 border border-slate-200 shadow-xs space-y-6">
-        <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-mono font-bold uppercase tracking-wider">
-            STEP-BY-STEP CIRCULAR BLUEPRINT
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10.5px] font-mono font-bold uppercase tracking-wider">
+              <Activity className="w-3 h-3 text-[#2c7a4b]" />
+              {isJhiri ? "ANAEROBIC BIOMETHANATION & NUTRIENT P&ID" : "POZZOLANIC CLASSIFICATION & GEOPOLYMER P&ID"}
+            </div>
+            <h3 className="text-[18px] font-bold text-slate-900 mt-1">
+              {isJhiri
+                ? "Continuous Biochemical Transformation & Gas Upgrading Flow"
+                : "Supercritical Fly Ash Classification & Pozzolanic Valorization"}
+            </h3>
+            <p className="text-[12.5px] text-slate-500 mt-0.5">
+              {isJhiri
+                ? `Stoichiometric material balance for ${currentCase.facility} from segregated wet municipal waste through CSTR anaerobic digestion to CGD grid injection.`
+                : `Electrostatic dry capture, cementitious clinker replacement, and alkali-activated geopolymerization matrix for ${currentCase.facility}.`}
+            </p>
           </div>
-          <h3 className="text-[18px] font-bold text-slate-900 mt-1">
-            Resilient Circular Valorization Architecture
-          </h3>
-          <p className="text-[12.5px] text-slate-500 mt-0.5">
-            Demonstrating how multi-source agro-industrial streams close operational deficits and deliver bankable returns.
-          </p>
+          <span className="self-start sm:self-center shrink-0 px-3 py-1 rounded-lg bg-emerald-50 text-[#2c7a4b] text-[11px] font-mono font-bold border border-emerald-200 flex items-center gap-1.5">
+            <Gauge className="w-3.5 h-3.5 text-[#2c7a4b]" />
+            {isJhiri ? "CSTR DIGESTION • CH₄ ≥ 90%" : "CLASS F ASH • IS 3812 COMPLIANT"}
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 relative pt-1">
-          {/* Step 1 */}
-          <div className="bg-slate-50/80 p-5 rounded-xl border border-slate-200/80 relative flex flex-col justify-between space-y-3">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="w-7 h-7 rounded-full bg-[#2c7a4b] text-white text-[12px] flex items-center justify-center font-bold">
-                  1
-                </span>
-                <span className="text-[10px] font-mono text-slate-400 uppercase font-semibold">
-                  FEEDSTOCK DEFICIT CLOSURE
-                </span>
+        {/* 4-Stage Connected Process Strip */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 relative">
+          {isJhiri ? (
+            <>
+              {/* STAGE 1: INTAKE & PRE-TREATMENT */}
+              <div className="bg-slate-50/90 p-4 rounded-xl border border-slate-200 flex flex-col justify-between space-y-3 relative group hover:border-emerald-300 transition-colors">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="px-2 py-0.5 rounded bg-white text-slate-700 text-[10px] font-mono font-bold border border-slate-200">
+                      ST-01 / SUMP-101
+                    </span>
+                    <span className="text-[10px] font-mono text-slate-400 uppercase font-semibold flex items-center gap-1">
+                      FEEDSTOCK INTAKE
+                      <ArrowRight className="w-3 h-3 text-slate-300 hidden lg:inline" />
+                    </span>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center text-[#2c7a4b] mb-2.5 shadow-2xs border border-slate-200">
+                    <Factory className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-[13.5px] font-bold text-slate-900 mb-1">
+                    Feedstock Intake &amp; Maceration
+                  </h4>
+                  <p className="text-[11.5px] text-slate-600 leading-relaxed">
+                    Municipal wet waste (80.0 t/d) blended with Pandra Mandi residues (+52.5 t/d at α={alphaPct}%). High-shear maceration adjusts total solids to 10–12% TS.
+                  </p>
+                </div>
+                <div className="pt-2.5 border-t border-slate-200/70 font-mono text-[10.5px] space-y-1 bg-white/70 p-2 rounded-lg border border-slate-100">
+                  <div className="flex justify-between text-slate-600">
+                    <span>Intake Rate:</span>
+                    <strong className="text-slate-900">{scenario.totalInputPerDay} t/d</strong>
+                  </div>
+                  <div className="flex justify-between text-slate-600">
+                    <span>Annual Mass:</span>
+                    <strong className="text-slate-900">{scenario.annualFeedstockProcessedTons.toLocaleString()} t/yr</strong>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[#2c7a4b] font-semibold pt-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block" />
+                    <span>Inflow Synchronized</span>
+                  </div>
+                </div>
               </div>
-              <div className="w-11 h-11 rounded-lg bg-white flex items-center justify-center text-[#2c7a4b] mb-3 shadow-2xs border border-slate-200">
-                <Factory className="w-5 h-5" />
-              </div>
-              <h4 className="text-[14px] font-bold text-slate-900 mb-1">
-                1. Multi-Stream Sourcing
-              </h4>
-              <p className="text-[12.5px] text-slate-600 leading-relaxed">
-                Ranchi Municipal Corporation (<strong className="text-slate-900 font-bold">80.0 t/d baseline</strong>) paired with Pandra Wholesale Agri-Mandi (<strong className="text-slate-900 font-bold">+52.5 t/d</strong>) bridges the input deficit.
-              </p>
-            </div>
-            <div className="pt-2 border-t border-slate-200/60 flex items-center gap-1.5 text-[#2c7a4b] text-[11px] font-mono font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Flow Sensor Monitored: Jhiri Ranchi Axis #1</span>
-            </div>
-          </div>
 
-          {/* Step 2 */}
-          <div className="bg-slate-50/80 p-5 rounded-xl border border-slate-200/80 relative flex flex-col justify-between space-y-3">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="w-7 h-7 rounded-full bg-[#2c7a4b] text-white text-[12px] flex items-center justify-center font-bold">
-                  2
-                </span>
-                <span className="text-[10px] font-mono text-slate-400 uppercase font-semibold">
-                  ANAEROBIC VALORIZATION
-                </span>
+              {/* STAGE 2: ANAEROBIC CSTR DIGESTION */}
+              <div className="bg-slate-50/90 p-4 rounded-xl border border-slate-200 flex flex-col justify-between space-y-3 relative group hover:border-teal-300 transition-colors">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="px-2 py-0.5 rounded bg-white text-teal-800 text-[10px] font-mono font-bold border border-slate-200">
+                      ST-02 / CSTR-201
+                    </span>
+                    <span className="text-[10px] font-mono text-slate-400 uppercase font-semibold flex items-center gap-1">
+                      ANAEROBIC CONVERSION
+                      <ArrowRight className="w-3 h-3 text-slate-300 hidden lg:inline" />
+                    </span>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center text-teal-700 mb-2.5 shadow-2xs border border-slate-200">
+                    <Recycle className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-[13.5px] font-bold text-slate-900 mb-1">
+                    Continuous CSTR Digestion
+                  </h4>
+                  <p className="text-[11.5px] text-slate-600 leading-relaxed">
+                    Four-stage biological digestion (hydrolysis to methanogenesis) at 37°C with 28-day HRT. Closed headspace prevents fugitive methane release.
+                  </p>
+                </div>
+                <div className="pt-2.5 border-t border-slate-200/70 font-mono text-[10.5px] space-y-1 bg-white/70 p-2 rounded-lg border border-slate-100">
+                  <div className="flex justify-between text-slate-600">
+                    <span>Capacity Util:</span>
+                    <strong className="text-teal-800">{scenario.utilizationPct}%</strong>
+                  </div>
+                  <div className="flex justify-between text-slate-600">
+                    <span>Raw Biogas:</span>
+                    <strong className="text-slate-900">~8,250 Nm³/d</strong>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-teal-700 font-semibold pt-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-600 inline-block" />
+                    <span>Thermophilic Stable</span>
+                  </div>
+                </div>
               </div>
-              <div className="w-11 h-11 rounded-lg bg-white flex items-center justify-center text-teal-700 mb-3 shadow-2xs border border-slate-200">
-                <Recycle className="w-5 h-5" />
-              </div>
-              <h4 className="text-[14px] font-bold text-slate-900 mb-1">
-                2. Continuous CSTR Digestion
-              </h4>
-              <p className="text-[12.5px] text-slate-600 leading-relaxed">
-                Continuous Stirred-Tank Digesters restore capacity utilization to <strong className="text-slate-900 font-bold">88.33% (132.5 t/d)</strong> with high methane yield and zero fugitive losses.
-              </p>
-            </div>
-            <div className="pt-2 border-t border-slate-200/60 flex items-center gap-1.5 text-teal-700 text-[11px] font-mono font-medium">
-              <Check className="w-3.5 h-3.5" />
-              <span>Closed-Loop Thermophilic Digester</span>
-            </div>
-          </div>
 
-          {/* Step 3 */}
-          <div className="bg-emerald-50/40 p-5 rounded-xl border border-emerald-200/80 relative flex flex-col justify-between space-y-3">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="w-7 h-7 rounded-full bg-[#2c7a4b] text-white text-[12px] flex items-center justify-center font-bold">
-                  3
-                </span>
-                <span className="text-[10px] font-mono text-[#2c7a4b] uppercase font-bold">
-                  REGIONAL VALUE DELIVERY
-                </span>
+              {/* STAGE 3: GAS UPGRADING & PURIFICATION */}
+              <div className="bg-slate-50/90 p-4 rounded-xl border border-slate-200 flex flex-col justify-between space-y-3 relative group hover:border-amber-300 transition-colors">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="px-2 py-0.5 rounded bg-white text-amber-800 text-[10px] font-mono font-bold border border-slate-200">
+                      ST-03 / PSA-301
+                    </span>
+                    <span className="text-[10px] font-mono text-slate-400 uppercase font-semibold flex items-center gap-1">
+                      GAS REFINING &amp; PSA
+                      <ArrowRight className="w-3 h-3 text-slate-300 hidden lg:inline" />
+                    </span>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center text-amber-700 mb-2.5 shadow-2xs border border-slate-200">
+                    <Zap className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-[13.5px] font-bold text-slate-900 mb-1">
+                    Desulfurization &amp; PSA Stripping
+                  </h4>
+                  <p className="text-[11.5px] text-slate-600 leading-relaxed">
+                    Biological trickling filter scrubs H₂S (&lt;20 ppm), followed by 4-column PSA membrane separation yielding fuel-grade biomethane (≥94% CH₄, 52 MJ/kg).
+                  </p>
+                </div>
+                <div className="pt-2.5 border-t border-slate-200/70 font-mono text-[10.5px] space-y-1 bg-white/70 p-2 rounded-lg border border-slate-100">
+                  <div className="flex justify-between text-slate-600">
+                    <span>CBG Yield:</span>
+                    <strong className="text-amber-800">{scenario.cbgProductionTonsYear} t/yr</strong>
+                  </div>
+                  <div className="flex justify-between text-slate-600">
+                    <span>Thermal Energy:</span>
+                    <strong className="text-slate-900">{(scenario.energyMJYear / 1e6).toFixed(1)}M MJ/yr</strong>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-amber-700 font-semibold pt-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-600 inline-block" />
+                    <span>Gas Purity ≥94%</span>
+                  </div>
+                </div>
               </div>
-              <div className="w-11 h-11 rounded-lg bg-white flex items-center justify-center text-[#2c7a4b] mb-3 shadow-2xs border border-emerald-200">
-                <Zap className="w-5 h-5" />
+
+              {/* STAGE 4: DUAL VALUE OFF-TAKE */}
+              <div className="bg-emerald-50/50 p-4 rounded-xl border border-emerald-200/90 flex flex-col justify-between space-y-3 relative group hover:border-emerald-400 transition-colors">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="px-2 py-0.5 rounded bg-white text-[#2c7a4b] text-[10px] font-mono font-bold border border-emerald-200">
+                      ST-04 / DISP-401
+                    </span>
+                    <span className="text-[10px] font-mono text-[#2c7a4b] uppercase font-bold">
+                      CIRCULAR DISPATCH
+                    </span>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center text-[#2c7a4b] mb-2.5 shadow-2xs border border-emerald-200">
+                    <TrendingUp className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-[13.5px] font-bold text-slate-900 mb-1">
+                    Dual Commercial Off-Take
+                  </h4>
+                  <p className="text-[11.5px] text-slate-600 leading-relaxed">
+                    Compressed Gas Grid (250 bar) injection under SATAT indexation, paired with dewatered FOM organic fertilizer cake (8,250 t/yr) dispatched to farmer cooperatives.
+                  </p>
+                </div>
+                <div className="pt-2.5 border-t border-emerald-200/70 font-mono text-[10.5px] space-y-1 bg-white/90 p-2 rounded-lg border border-emerald-100">
+                  <div className="flex justify-between text-slate-600">
+                    <span>Avoided CO₂:</span>
+                    <strong className="text-emerald-800">~{Math.round(scenario.avoidedCO2TonsYear).toLocaleString()} t/yr</strong>
+                  </div>
+                  <div className="flex justify-between text-slate-600">
+                    <span>Gross Value:</span>
+                    <strong className="text-emerald-800">{formattedGrossValue}/yr</strong>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[#2c7a4b] font-semibold pt-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block" />
+                    <span>Commercial Dispatch</span>
+                  </div>
+                </div>
               </div>
-              <h4 className="text-[14px] font-bold text-slate-900 mb-1">
-                3. Biomethane & Fertilizer Off-take
-              </h4>
-              <p className="text-[12.5px] text-slate-600 leading-relaxed">
-                Dispatch of <strong className="text-slate-900 font-bold">1,650 t/yr CBG</strong> into City Gas Distribution networks and <strong className="text-slate-900 font-bold">8,250 t/yr FOM</strong> for organic soil conditioning.
-              </p>
-            </div>
-            <div className="pt-2 border-t border-emerald-200/60 flex items-center gap-1.5 text-[#2c7a4b] text-[11px] font-mono font-semibold">
-              <Check className="w-3.5 h-3.5" />
-              <span>SATAT Indexed Off-take & FPO Supply</span>
-            </div>
-          </div>
+            </>
+          ) : (
+            <>
+              {/* STAGE 1: ESP DRY CAPTURE (GADARWARA) */}
+              <div className="bg-slate-50/90 p-4 rounded-xl border border-slate-200 flex flex-col justify-between space-y-3 relative group hover:border-sky-300 transition-colors">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="px-2 py-0.5 rounded bg-white text-slate-700 text-[10px] font-mono font-bold border border-slate-200">
+                      ST-01 / ESP-101
+                    </span>
+                    <span className="text-[10px] font-mono text-slate-400 uppercase font-semibold flex items-center gap-1">
+                      DRY ESP CAPTURE
+                      <ArrowRight className="w-3 h-3 text-slate-300 hidden lg:inline" />
+                    </span>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center text-sky-700 mb-2.5 shadow-2xs border border-slate-200">
+                    <Factory className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-[13.5px] font-bold text-slate-900 mb-1">
+                    ESP Capture &amp; Pneumatic Silos
+                  </h4>
+                  <p className="text-[11.5px] text-slate-600 leading-relaxed">
+                    Dry electrostatic precipitators extract combustion fly ash from 2 × 800 MW supercritical flue gas streams into 2,500-ton storage silos.
+                  </p>
+                </div>
+                <div className="pt-2.5 border-t border-slate-200/70 font-mono text-[10.5px] space-y-1 bg-white/70 p-2 rounded-lg border border-slate-100">
+                  <div className="flex justify-between text-slate-600">
+                    <span>Gross Yield:</span>
+                    <strong className="text-slate-900">4,616 t/d</strong>
+                  </div>
+                  <div className="flex justify-between text-slate-600">
+                    <span>Annual Gen:</span>
+                    <strong className="text-slate-900">1.685M t/yr</strong>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-sky-700 font-semibold pt-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-600 inline-block" />
+                    <span>ESP Operational</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* STAGE 2: PRIMARY CEMENTITIOUS PARTITIONING */}
+              <div className="bg-slate-50/90 p-4 rounded-xl border border-slate-200 flex flex-col justify-between space-y-3 relative group hover:border-teal-300 transition-colors">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="px-2 py-0.5 rounded bg-white text-teal-800 text-[10px] font-mono font-bold border border-slate-200">
+                      ST-02 / MILL-201
+                    </span>
+                    <span className="text-[10px] font-mono text-slate-400 uppercase font-semibold flex items-center gap-1">
+                      CEMENT BLENDING
+                      <ArrowRight className="w-3 h-3 text-slate-300 hidden lg:inline" />
+                    </span>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center text-teal-700 mb-2.5 shadow-2xs border border-slate-200">
+                    <Layers className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-[13.5px] font-bold text-slate-900 mb-1">
+                    Portland Pozzolana Blending
+                  </h4>
+                  <p className="text-[11.5px] text-slate-600 leading-relaxed">
+                    Fine air-classified pozzolanic fractions (Blaine &gt;320 m²/kg) co-ground with OPC clinker in closed-circuit ball mills for PPC production.
+                  </p>
+                </div>
+                <div className="pt-2.5 border-t border-slate-200/70 font-mono text-[10.5px] space-y-1 bg-white/70 p-2 rounded-lg border border-slate-100">
+                  <div className="flex justify-between text-slate-600">
+                    <span>Base Absorbed:</span>
+                    <strong className="text-teal-800">634.3k t/yr (37.6%)</strong>
+                  </div>
+                  <div className="flex justify-between text-slate-600">
+                    <span>Surplus Balance:</span>
+                    <strong className="text-slate-900">1.05M t/yr</strong>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-teal-700 font-semibold pt-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-600 inline-block" />
+                    <span>PPC Co-Grinding</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* STAGE 3: ALKALINE GEOPOLYMER ACTIVATION */}
+              <div className="bg-slate-50/90 p-4 rounded-xl border border-slate-200 flex flex-col justify-between space-y-3 relative group hover:border-amber-300 transition-colors">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="px-2 py-0.5 rounded bg-white text-amber-800 text-[10px] font-mono font-bold border border-slate-200">
+                      ST-03 / GEO-301
+                    </span>
+                    <span className="text-[10px] font-mono text-slate-400 uppercase font-semibold flex items-center gap-1">
+                      ALKALI ACTIVATION
+                      <ArrowRight className="w-3 h-3 text-slate-300 hidden lg:inline" />
+                    </span>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center text-amber-700 mb-2.5 shadow-2xs border border-slate-200">
+                    <Zap className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-[13.5px] font-bold text-slate-900 mb-1">
+                    Planetary Non-Thermal Curing
+                  </h4>
+                  <p className="text-[11.5px] text-slate-600 leading-relaxed">
+                    Surplus ash activated with aqueous sodium silicate/hydroxide solutions, establishing cross-linked sialate (Si-O-Al) networks without kiln heating.
+                  </p>
+                </div>
+                <div className="pt-2.5 border-t border-slate-200/70 font-mono text-[10.5px] space-y-1 bg-white/70 p-2 rounded-lg border border-slate-100">
+                  <div className="flex justify-between text-slate-600">
+                    <span>Target Divert:</span>
+                    <strong className="text-amber-800">+788k t/yr (α={alphaPct}%)</strong>
+                  </div>
+                  <div className="flex justify-between text-slate-600">
+                    <span>Energy Saved:</span>
+                    <strong className="text-slate-900">~80% vs Fired Brick</strong>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-amber-700 font-semibold pt-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-600 inline-block" />
+                    <span>Polymerization Active</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* STAGE 4: CIVIL INFRASTRUCTURE SINK */}
+              <div className="bg-sky-50/50 p-4 rounded-xl border border-sky-200/90 flex flex-col justify-between space-y-3 relative group hover:border-sky-400 transition-colors">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="px-2 py-0.5 rounded bg-white text-sky-800 text-[10px] font-mono font-bold border border-sky-200">
+                      ST-04 / INFRA-401
+                    </span>
+                    <span className="text-[10px] font-mono text-sky-800 uppercase font-bold">
+                      CIVIL MULTI-SINK
+                    </span>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center text-sky-700 mb-2.5 shadow-2xs border border-sky-200">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-[13.5px] font-bold text-slate-900 mb-1">
+                    Highway Embankment &amp; Pavers
+                  </h4>
+                  <p className="text-[11.5px] text-slate-600 leading-relaxed">
+                    Geopolymer bricks (&gt;12 MPa) and bulk structural fill for NHAI highway flyover embankments, permanently mitigating wet ash dyke breach hazards.
+                  </p>
+                </div>
+                <div className="pt-2.5 border-t border-sky-200/70 font-mono text-[10.5px] space-y-1 bg-white/90 p-2 rounded-lg border border-sky-100">
+                  <div className="flex justify-between text-slate-600">
+                    <span>Total Circularity:</span>
+                    <strong className="text-sky-900">84.41% Combined</strong>
+                  </div>
+                  <div className="flex justify-between text-slate-600">
+                    <span>Risk Mitigated:</span>
+                    <strong className="text-sky-900">Slurry Dyke Breach</strong>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-sky-700 font-semibold pt-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-600 inline-block" />
+                    <span>100% MoEFCC Target</span>
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </div>
 
@@ -398,7 +630,7 @@ export function CarbonAccountingSummary() {
             </button>
             <button
               type="button"
-              onClick={handleAjukanKerjasama}
+              onClick={handleSubmitPartnership}
               className="w-full sm:w-auto px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-[12.5px] font-semibold transition-all flex items-center justify-center gap-2 border border-slate-200 cursor-pointer"
             >
               <Handshake className="w-4 h-4 text-[#2c7a4b]" />
@@ -604,7 +836,7 @@ export function CarbonAccountingSummary() {
           <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-slate-500 text-[11px] font-mono">
             <span>Aggregated Sinks: 2 National Industrial Hubs</span>
             <span className="text-[#2c7a4b] font-bold flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block shrink-0" />
               Empirical Field Data Synchronized
             </span>
           </div>

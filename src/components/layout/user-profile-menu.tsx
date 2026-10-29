@@ -400,13 +400,13 @@ export function UserProfileMenu({ compact = false }: UserProfileMenuProps) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="group w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-700 hover:bg-rose-50 hover:text-rose-700 transition-colors text-[12px] font-semibold"
+                className="group w-full flex items-center justify-between px-3 py-2 rounded-xl text-rose-700 hover:bg-rose-50 hover:text-rose-800 transition-colors text-[12px] font-semibold"
               >
                 <span className="flex items-center gap-2">
-                  <LogOut className="h-4 w-4 text-slate-400 group-hover:text-rose-600 transition-colors" />
+                  <LogOut className="h-4 w-4 text-rose-600 group-hover:text-rose-700 transition-colors" />
                   <span>Log out</span>
                 </span>
-                <span className="text-[10px] font-mono text-slate-400 group-hover:text-rose-500 font-medium">
+                <span className="text-[10px] font-mono text-rose-600/80 group-hover:text-rose-700 font-medium">
                   End session
                 </span>
               </button>

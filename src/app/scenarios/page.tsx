@@ -57,7 +57,7 @@ export default function ScenariosPage() {
       {isPartner && (
         <div className="p-3.5 rounded-xl bg-emerald-50/90 border border-emerald-200 text-emerald-950 flex flex-wrap items-center justify-between gap-3 text-[12px] shadow-xs">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
+            <span className="flex h-2 w-2 rounded-full bg-emerald-600 shrink-0" />
             <span>
               <strong>Regional Partner Offtake Sensitivity:</strong> Evaluates incremental feedstock co-digestion supply volumes (+35 t/d, +52.5 t/d, +70 t/d) and corresponding partner CBG yield contributions.
             </span>
@@ -71,7 +71,7 @@ export default function ScenariosPage() {
       {isAdmin && (
         <div className="p-3.5 rounded-xl bg-slate-900 text-white border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-[12px] shadow-xs">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="flex h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
             <span>
               <strong>Estate Administrator Gap-Closure Optimization:</strong> Simulates secondary agro-wholesale mandi waste integration to restore anchor facility utilization from 53.33% to 88.33% (α = 75%) and 100.0% (α = 100%).
             </span>
