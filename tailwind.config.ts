@@ -26,13 +26,13 @@ const config: Config = {
         primary: {
           DEFAULT: "#1b5e3a", // Forest Green Closed-Loop
           hover: "#14482c",
-          light: "#eaf5ef",
+          light: "#f1f5f9",
           container: "#237346",
         },
         secondary: {
-          DEFAULT: "#10b981", // Active Mint Energy
-          light: "#ecfdf5",
-          accent: "#34d399",
+          DEFAULT: "#1b5e3a",
+          light: "#f8fafc",
+          accent: "#334155",
         },
         slate: {
           canvas: "#f8fafc",
@@ -67,8 +67,6 @@ const config: Config = {
         sm: "0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04)",
         md: "0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.04)",
         lg: "0 10px 15px -3px rgba(15, 23, 42, 0.07), 0 4px 6px -4px rgba(15, 23, 42, 0.04)",
-        glow: "0 0 15px -3px rgba(16, 185, 129, 0.35)",
-        "glow-red": "0 0 15px -3px rgba(220, 38, 38, 0.35)",
       },
       borderRadius: {
         xs: "0.125rem", // 2px

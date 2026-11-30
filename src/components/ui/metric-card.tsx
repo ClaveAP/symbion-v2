@@ -38,9 +38,9 @@ export function MetricCard({
       className={cn(
         "relative flex flex-col justify-between p-5 rounded-xl border bg-white shadow-xs transition-all duration-200",
         highlight
-          ? "border-primary/40 bg-gradient-to-br from-white via-white to-emerald-50/40"
+          ? "border-[#1b5e3a]/40"
           : alert
-          ? "border-amber-300 bg-gradient-to-br from-white via-white to-amber-50/30"
+          ? "border-amber-300"
           : "border-slate-200 hover:border-slate-300",
         className
       )}
@@ -88,8 +88,8 @@ export function MetricCard({
               className={cn(
                 "text-[11px] font-semibold px-1.5 py-0.5 rounded font-mono",
                 deltaPositive
-                  ? "bg-emerald-100 text-emerald-800"
-                  : "bg-rose-100 text-rose-800"
+                  ? "bg-slate-100 text-[#1b5e3a]"
+                  : "bg-rose-50 text-rose-800"
               )}
             >
               {deltaText}

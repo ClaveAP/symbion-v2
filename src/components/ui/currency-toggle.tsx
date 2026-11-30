@@ -24,7 +24,7 @@ export function CurrencyToggle({
   return (
     <div
       className={cn(
-        "inline-flex items-center p-0.5 sm:p-1 rounded-lg bg-slate-100/90 border border-slate-200/80 shadow-xs shrink-0 select-none",
+        "inline-flex h-9 items-center p-1 rounded-lg bg-slate-100 border border-slate-200/80 shrink-0 select-none",
         className
       )}
       role="group"
@@ -38,17 +38,17 @@ export function CurrencyToggle({
             type="button"
             onClick={() => onCurrencyChange(curr.id)}
             className={cn(
-              "px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[11px] sm:text-[12px] font-mono font-semibold rounded-md transition-all duration-150 flex items-center gap-0.5 sm:gap-1 cursor-pointer",
+              "h-7 px-2 sm:px-2.5 text-[12px] font-medium rounded-md transition-colors flex items-center gap-1 whitespace-nowrap cursor-pointer",
               isActive
-                ? "bg-white text-primary shadow-xs font-bold border border-slate-200/60"
+                ? "bg-white text-slate-900 shadow-xs font-semibold border border-slate-200/70"
                 : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/50",
-              compact && "px-1.5 py-0.5 text-[10.5px]"
+              compact && "px-2 text-[11px]"
             )}
           >
-            <span className="text-[9.5px] sm:text-[10px] text-slate-500 font-sans font-bold">
+            <span className="text-[11px] text-slate-500 font-medium">
               {curr.symbol}
             </span>
-            <span className={cn("font-mono", compact ? "hidden" : "hidden sm:inline")}>
+            <span className={cn(compact ? "hidden" : "hidden sm:inline")}>
               {curr.label}
             </span>
           </button>
