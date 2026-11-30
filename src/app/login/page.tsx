@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import confetti from "canvas-confetti";
 import { useUserSession, UserRole } from "@/context/user-session-context";
 import { LoginForm } from "@/components/login/login-form";
 import { BrandShowcase } from "@/components/login/brand-showcase";
@@ -42,10 +41,6 @@ export default function LoginPage() {
     setIsLoading(true);
     login(selectedRole, username);
 
-    if (typeof window !== "undefined") {
-      confetti({ particleCount: 50, spread: 70, origin: { y: 0.6 } });
-    }
-
     setTimeout(() => {
       setIsLoading(false);
       router.push("/");
@@ -55,9 +50,6 @@ export default function LoginPage() {
   const handleRegisterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setRegisterSuccess(true);
-    if (typeof window !== "undefined") {
-      confetti({ particleCount: 40, spread: 60, origin: { y: 0.5 } });
-    }
     setTimeout(() => {
       setRegisterSuccess(false);
       setModalType("none");
