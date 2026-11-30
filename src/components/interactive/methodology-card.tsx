@@ -7,7 +7,7 @@ export function MethodologyCard() {
       {/* Header */}
       <div className="p-5 border-b border-slate-200 bg-slate-50/50 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-lg bg-primary-light text-primary">
+          <div className="p-2 rounded-lg bg-slate-100 text-[#1b5e3a]">
             <BookOpen className="w-4 h-4" />
           </div>
           <div>
