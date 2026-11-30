@@ -20,13 +20,10 @@ export function ImpactCards({ scenario, currency }: ImpactCardsProps) {
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
       {/* CARD 1: ECONOMIC VALUATION */}
       <div className="p-6 rounded-xl border border-slate-200 bg-white shadow-xs flex flex-col justify-between relative overflow-hidden">
-        {/* Subtle accent glow */}
-        <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-100/30 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none" />
-
         <div>
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <div className="p-2 rounded-lg bg-emerald-50 text-primary border border-emerald-200/60">
+              <div className="p-2 rounded-lg bg-slate-100 text-[#1b5e3a] border border-slate-200">
                 <DollarSign className="w-4 h-4" />
               </div>
               <h4 className="text-[15px] font-bold text-slate-900">

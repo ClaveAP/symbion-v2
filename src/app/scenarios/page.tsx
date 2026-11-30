@@ -2,12 +2,10 @@
 
 import React from "react";
 import { useSymbion } from "@/context/symbion-context";
-import { useUserSession } from "@/context/user-session-context";
 import { ScenarioMatrix } from "@/components/interactive/scenario-matrix";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { formatCurrency } from "@/lib/currency";
 import {
-  Sliders,
   TrendingUp,
   Scale,
   HelpCircle,
@@ -19,68 +17,32 @@ import {
 export default function ScenariosPage() {
   const { scenario, selectedAlpha, setSelectedAlpha, currency, isJhiri } =
     useSymbion();
-  const { isPartner, isAdmin } = useUserSession();
 
   return (
     <div className="space-y-8">
-      {/* Page Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center border border-emerald-200">
-            <Sliders className="w-5 h-5" />
+      {/* Clean Airy Page Header */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-slate-200/80 pb-5">
+        <div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-[24px] sm:text-[28px] font-semibold text-slate-900 tracking-tight leading-tight">
+              Gap Analysis Matrix
+            </h1>
+            <StatusBadge type={isJhiri ? "INPUT_DEFICIT" : "OUTPUT_SURPLUS"} />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-[18px] font-bold text-slate-900 tracking-tight leading-none">
-                Ex-Ante Scenario Evaluation Matrix
-              </h1>
-              <StatusBadge type={isJhiri ? "INPUT_DEFICIT" : "OUTPUT_SURPLUS"} />
-            </div>
-            <p className="text-[12.5px] text-slate-500 mt-1.5">
-              Comparative analysis of capacity gap-closure rates (α = 50%, 75%, 100%) against baseline operational data.
-            </p>
-          </div>
+          <p className="text-[13.5px] text-slate-500 mt-1.5 max-w-2xl">
+            Comparative analysis of capacity gap-closure rates (α = 50%, 75%, 100%) against baseline operational data.
+          </p>
         </div>
 
-        {/* Active Scenario Indicator */}
-        <div className="flex items-center gap-2 font-mono text-[11px]">
-          <span className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-semibold border border-slate-200">
-            CURRENT: α = {(selectedAlpha * 100).toFixed(0)}% FULFILLMENT
+        <div className="flex flex-wrap items-center gap-2 text-[12px] shrink-0">
+          <span className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium border border-slate-200 whitespace-nowrap">
+            α = {(selectedAlpha * 100).toFixed(0)}% Fulfillment
           </span>
-          <span className="px-3 py-1.5 rounded-lg bg-primary-light text-primary font-bold border border-primary/20">
-            {scenario.utilizationPct}% CAPACITY RESTORED
+          <span className="px-3 py-1.5 rounded-lg bg-white text-[#1b5e3a] font-semibold border border-slate-200 whitespace-nowrap tabular-nums">
+            {scenario.utilizationPct}% Restored
           </span>
         </div>
       </div>
-
-      {/* Role-Differentiated Scenario Banner */}
-      {isPartner && (
-        <div className="p-3.5 rounded-xl bg-emerald-50/90 border border-emerald-200 text-emerald-950 flex flex-wrap items-center justify-between gap-3 text-[12px] shadow-xs">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-600 shrink-0" />
-            <span>
-              <strong>Regional Partner Offtake Sensitivity:</strong> Evaluates incremental feedstock co-digestion supply volumes (+35 t/d, +52.5 t/d, +70 t/d) and corresponding partner CBG yield contributions.
-            </span>
-          </div>
-          <span className="font-mono font-bold text-emerald-800 text-[11px] px-2.5 py-0.5 rounded bg-white border border-emerald-300">
-            Partner Allocation: Active
-          </span>
-        </div>
-      )}
-
-      {isAdmin && (
-        <div className="p-3.5 rounded-xl bg-slate-900 text-white border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-[12px] shadow-xs">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
-            <span>
-              <strong>Estate Administrator Gap-Closure Optimization:</strong> Simulates secondary agro-wholesale mandi waste integration to restore anchor facility utilization from 53.33% to 88.33% (α = 75%) and 100.0% (α = 100%).
-            </span>
-          </div>
-          <span className="font-mono font-bold text-emerald-300 text-[11px] px-2.5 py-0.5 rounded bg-slate-800 border border-slate-700">
-            Optimization Level: Master α-Matrix
-          </span>
-        </div>
-      )}
 
       {isJhiri ? (
         <>
@@ -97,13 +59,13 @@ export default function ScenariosPage() {
             <div className="lg:col-span-2 p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-2">
-                  <Scale className="w-5 h-5 text-emerald-600" />
-                  <h2 className="text-[15px] font-bold text-slate-900">
+                  <Scale className="w-5 h-5 text-[#1b5e3a]" />
+                  <h2 className="text-[15px] font-semibold text-slate-900">
                     Why α = 75% was Selected as Representative Benchmark
                   </h2>
                 </div>
-                <span className="text-[11px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
-                  PAPER SECTION 4 PROOF
+                <span className="text-[11px] text-slate-600 font-medium bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200 whitespace-nowrap">
+                  Paper Section 4
                 </span>
               </div>
 
@@ -111,20 +73,20 @@ export default function ScenariosPage() {
                 As detailed in Section 4 of the empirical study, selecting α = 75% (52.5 t/day additional wet organic intake) does not imply that 75% is guaranteed to be the most likely realization or global optimum. Rather, it serves as a rigorous, realistic intermediate condition between partial (50%) and theoretical complete (100%) gap fulfillment.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                  <div className="flex items-center gap-1.5 text-slate-800 font-bold text-[12.5px]">
-                    <Sparkles className="w-4 h-4 text-primary" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                  <div className="flex items-center gap-1.5 text-slate-800 font-semibold text-[13px]">
+                    <Sparkles className="w-4 h-4 text-[#1b5e3a]" />
                     <span>Pragmatic Supply Logistics</span>
                   </div>
-                  <p className="text-[11.5px] text-slate-500 leading-normal">
+                  <p className="text-[12px] text-slate-500 leading-normal">
                     Municipal and agro-processing supply chains experience seasonal fluctuations. Assuming 100% immediate fill overlooks collection bottlenecks.
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                  <div className="flex items-center gap-1.5 text-slate-800 font-bold text-[12.5px]">
-                    <TrendingUp className="w-4 h-4 text-emerald-600" />
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                  <div className="flex items-center gap-1.5 text-slate-800 font-semibold text-[13px]">
+                    <TrendingUp className="w-4 h-4 text-[#1b5e3a]" />
                     <span>Compelling Commercial Viability</span>
                   </div>
                   <p className="text-[11.5px] text-slate-500 leading-normal">
@@ -222,22 +184,22 @@ export default function ScenariosPage() {
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 space-y-2">
+              <div className="p-5 rounded-xl border border-slate-200 bg-white space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono font-bold text-emerald-800">
-                    PATHWAY 2
+                  <span className="text-[11.5px] font-medium text-slate-500">
+                    Pathway 2
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10.5px] font-mono bg-emerald-200 text-emerald-900 font-bold">
+                  <span className="px-2 py-0.5 rounded text-[11px] bg-slate-100 text-slate-800 font-semibold">
                     38.1% Share
                   </span>
                 </div>
-                <h3 className="text-[14px] font-bold text-slate-900">
+                <h3 className="text-[14.5px] font-semibold text-slate-900">
                   National Highway Road Embankment
                 </h3>
-                <div className="text-[18px] font-mono font-bold text-emerald-900">
+                <div className="text-[18px] font-bold text-[#1b5e3a] tabular-nums">
                   400,000 t/yr
                 </div>
-                <p className="text-[11.5px] text-slate-600">
+                <p className="text-[12px] text-slate-600">
                   High-volume structural fill for NHAI highway sub-base engineering projects.
                 </p>
               </div>

@@ -2,12 +2,10 @@
 
 import React from "react";
 import { useSymbion } from "@/context/symbion-context";
-import { useUserSession } from "@/context/user-session-context";
 import { CarbonAccountingSummary } from "@/components/interactive/carbon-accounting-summary";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { formatCurrency } from "@/lib/currency";
 import {
-  Factory,
   Zap,
   Globe2,
   AlertTriangle,
@@ -17,68 +15,32 @@ import {
 export default function ImpactPage() {
   const { scenario, currency, isJhiri, selectedAlpha } =
     useSymbion();
-  const { isPartner, isAdmin } = useUserSession();
 
   return (
     <div className="space-y-8">
-      {/* Page Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center border border-amber-200">
-            <Factory className="w-5 h-5" />
+      {/* Clean Airy Page Header */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-slate-200/80 pb-5">
+        <div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-[24px] sm:text-[28px] font-semibold text-slate-900 tracking-tight leading-tight">
+              Carbon Accounting & Economic Valuation
+            </h1>
+            <StatusBadge type={isJhiri ? "INPUT_DEFICIT" : "OUTPUT_SURPLUS"} />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-[18px] font-bold text-slate-900 tracking-tight leading-none">
-                Carbon Accounting & Economic Valuation
-              </h1>
-              <StatusBadge type={isJhiri ? "INPUT_DEFICIT" : "OUTPUT_SURPLUS"} />
-            </div>
-            <p className="text-[12.5px] text-slate-500 mt-1.5">
-              Thermodynamic energy conversion, multi-currency gross valuation (MYR / IDR / USD), and fossil fuel CO₂ displacement.
-            </p>
-          </div>
+          <p className="text-[13.5px] text-slate-500 mt-1.5 max-w-2xl">
+            Thermodynamic energy conversion, tri-currency gross valuation (MYR / IDR / USD), and fossil CO₂ displacement.
+          </p>
         </div>
 
-        {/* Global Model Status Badge */}
-        <div className="flex items-center gap-2 font-mono text-[11px]">
-          <span className="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 font-bold border border-emerald-200 flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>IPCC TIER-2 VALIDATED</span>
+        <div className="flex items-center gap-2 text-[12px] shrink-0">
+          <span className="px-3 py-1.5 rounded-lg bg-white text-slate-700 font-medium border border-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#1b5e3a]" />
+            <span>IPCC Tier-2 Validated</span>
           </span>
         </div>
       </div>
 
-      {/* Role-Differentiated Impact Context Banner */}
-      {isPartner && (
-        <div className="p-3.5 rounded-xl bg-emerald-50/90 border border-emerald-200 text-emerald-950 flex flex-wrap items-center justify-between gap-3 text-[12px] shadow-xs">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-600 shrink-0" />
-            <span>
-              <strong>Regional Partner ESG & Carbon Audit:</strong> Avoided fossil emissions (1,685 tCO₂e/yr) generated through PT Sawit Subang organic diversion are certified under ISO 14064 for green credit and carbon taxation offsets.
-            </span>
-          </div>
-          <span className="font-mono font-bold text-emerald-800 text-[11px] px-2.5 py-0.5 rounded bg-white border border-emerald-300">
-            Partner Audit: Certified
-          </span>
-        </div>
-      )}
-
-      {isAdmin && (
-        <div className="p-3.5 rounded-xl bg-slate-900 text-white border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-[12px] shadow-xs">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
-            <span>
-              <strong>Estate Administrator Macro-Economic Valuation:</strong> System-wide gross circular yields consolidated across all participating industrial nodes with live conversions for international investment benchmarks (MYR / IDR / USD).
-            </span>
-          </div>
-          <span className="font-mono font-bold text-emerald-300 text-[11px] px-2.5 py-0.5 rounded bg-slate-800 border border-slate-700">
-            Valuation Scope: Master Portfolio
-          </span>
-        </div>
-      )}
-
-      {/* Featured Stitch Screen: Ringkasan Eksekutif Dampak Hijau & Karbon (Carbon Accounting) */}
+      {/* Featured Carbon Accounting Summary */}
       <CarbonAccountingSummary />
 
       {isJhiri ? (
@@ -122,7 +84,7 @@ export default function ImpactPage() {
                   <span className="text-[10px] font-mono uppercase font-bold text-slate-400">
                     STEP 2: HIGHER HEATING
                   </span>
-                  <div className="text-[16px] font-mono font-bold text-emerald-800 mt-1">
+                  <div className="text-[16px] font-bold text-[#1b5e3a] tabular-nums mt-1">
                     {(scenario.energyMJYear / 1e6).toFixed(2)}M MJ
                   </div>
                   <div className="text-[11px] font-mono text-slate-500 mt-0.5">
@@ -179,7 +141,7 @@ export default function ImpactPage() {
                   <span className="text-[10px] font-mono uppercase font-bold text-slate-400">
                     STEP 5: CARBON OFFSET
                   </span>
-                  <div className="text-[16px] font-mono font-bold text-emerald-700 mt-1">
+                  <div className="text-[16px] font-bold text-[#1b5e3a] tabular-nums mt-1">
                     ~{Math.round(scenario.avoidedCO2TonsYear).toLocaleString()} t CO₂/yr
                   </div>
                   <div className="text-[11px] font-mono text-slate-500 mt-0.5">
@@ -205,14 +167,14 @@ export default function ImpactPage() {
               </div>
 
               <div className="space-y-2 text-[12.5px]">
-                <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
-                    <span className="font-bold text-slate-900">
+                <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#1b5e3a]" />
+                    <span className="font-semibold text-slate-900">
                       Malaysian Ringgit (MYR - I-SINERGIE Host)
                     </span>
                   </div>
-                  <span className="font-mono font-bold text-emerald-800 text-[14px]">
+                  <span className="font-bold text-[#1b5e3a] tabular-nums text-[14px]">
                     {formatCurrency(scenario.grossValue.MYR, "MYR")}
                   </span>
                 </div>
@@ -264,9 +226,9 @@ export default function ImpactPage() {
 
               <div className="pt-3 border-t border-amber-200 flex items-center justify-between text-[11px] font-mono text-amber-800 font-semibold">
                 <span>COMPLIANCE STATUS:</span>
-                <span className="flex items-center gap-1 text-emerald-800 font-bold">
+                <span className="flex items-center gap-1 text-[#1b5e3a] font-semibold">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>TRANSPARENT SCIENTIFIC INTEGRITY</span>
+                  <span>Transparent Scientific Integrity</span>
                 </span>
               </div>
             </div>

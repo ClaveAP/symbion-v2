@@ -2,93 +2,54 @@
 
 import React from "react";
 import { useSymbion } from "@/context/symbion-context";
-import { useUserSession } from "@/context/user-session-context";
 import { StressTestTerminal } from "@/components/interactive/stress-test-terminal";
 import { ProjectFeasibilityCard } from "@/components/interactive/project-feasibility-card";
 import { StatusBadge } from "@/components/ui/status-badge";
 import {
-  ShieldAlert,
   AlertOctagon,
   CheckCircle2,
-  ShieldCheck,
 } from "lucide-react";
 
 export default function StressTestPage() {
   const { isJhiri } = useSymbion();
-  const { isPartner, isAdmin } = useUserSession();
 
   return (
     <div className="space-y-8">
-      {/* Page Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center border border-rose-200 shrink-0">
-            <ShieldAlert className="w-5 h-5" />
+      {/* Clean Airy Page Header */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-slate-200/80 pb-5">
+        <div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-[24px] sm:text-[28px] font-semibold text-slate-900 tracking-tight leading-tight">
+              Resilience & Stress Testing
+            </h1>
+            <StatusBadge type={isJhiri ? "INPUT_DEFICIT" : "OUTPUT_SURPLUS"} />
           </div>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-[16px] sm:text-[18px] font-bold text-slate-900 tracking-tight leading-snug">
-                System Resilience & Stress Testing Terminal
-              </h1>
-              <StatusBadge type={isJhiri ? "INPUT_DEFICIT" : "OUTPUT_SURPLUS"} />
-            </div>
-            <p className="text-[11.5px] sm:text-[12.5px] text-slate-500 mt-1 leading-snug">
-              Simulating industrial network shocks across upstream feedstock supply, operational run-time, and downstream off-take.
-            </p>
-          </div>
+          <p className="text-[13.5px] text-slate-500 mt-1.5 max-w-2xl">
+            Simulating industrial network shocks across upstream feedstock supply, operational run-time, and downstream off-take.
+          </p>
         </div>
 
-        {/* Global Resilience Health Indicator */}
-        <div className="flex items-center gap-2 font-mono text-[10.5px] sm:text-[11px] w-full sm:w-auto">
-          <span className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-emerald-50 text-emerald-800 font-bold border border-emerald-200 flex items-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span>ROBUSTNESS INDEX: 76.7% RETENTION</span>
+        <div className="flex items-center gap-2 text-[12px] shrink-0">
+          <span className="px-3 py-1.5 rounded-lg bg-white text-slate-700 font-medium border border-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#1b5e3a] shrink-0" />
+            <span>Robustness Index: 76.7% Retention</span>
           </span>
         </div>
       </div>
 
-      {/* Role-Differentiated Stress Test Context Banner */}
-      {isPartner && (
-        <div className="p-3 sm:p-3.5 rounded-xl bg-emerald-50/90 border border-emerald-200 text-emerald-950 flex flex-wrap items-center justify-between gap-2.5 text-[11.5px] sm:text-[12px] shadow-xs">
-          <div className="flex items-start sm:items-center gap-2.5">
-            <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5 sm:mt-0" />
-            <span>
-              <strong>Regional Partner Supply Risk Audit:</strong> PT Sawit Subang contracted off-take is secured under guaranteed long-term FiT floor prices. Even under a -20% supply contraction, facility operations remain financially resilient with positive cash flow.
-            </span>
-          </div>
-          <span className="font-mono font-bold text-emerald-800 text-[10.5px] sm:text-[11px] px-2.5 py-0.5 rounded bg-white border border-emerald-300 self-end sm:self-auto">
-            Partner Risk: Low (Tier-A)
-          </span>
-        </div>
-      )}
-
-      {isAdmin && (
-        <div className="p-3 sm:p-3.5 rounded-xl bg-slate-900 text-white border border-slate-800 flex flex-wrap items-center justify-between gap-2.5 text-[11.5px] sm:text-[12px] shadow-xs">
-          <div className="flex items-start sm:items-center gap-2.5">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 mt-1 sm:mt-0 shrink-0" />
-            <span>
-              <strong>Estate Administrator Master Sensitivity Terminal:</strong> Unrestricted network shock modeling (-80% to 0%), evaluating system-wide break-even margins, minimum digester loading rates, and secondary off-taker capacities.
-            </span>
-          </div>
-          <span className="font-mono font-bold text-emerald-300 text-[10.5px] sm:text-[11px] px-2.5 py-0.5 rounded bg-slate-800 border border-slate-700 self-end sm:self-auto">
-            Audit Level: Root Resilience
-          </span>
-        </div>
-      )}
-
-      {/* Featured Stitch Screen: Uji Ketahanan & Kesimpulan Kelayakan Proyek (Skor 94/100) */}
-      <div className="space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+      {/* Regional Project Feasibility & Business Risk Assessment */}
+      <div className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
-            <h2 className="text-[14.5px] sm:text-[15px] font-bold text-slate-900">
+            <h2 className="text-[17px] font-semibold text-slate-900">
               Regional Project Feasibility & Business Risk Assessment
             </h2>
-            <p className="text-[11.5px] sm:text-[12px] text-slate-500">
+            <p className="text-[13px] text-slate-500 mt-0.5">
               Interactive sensitivity slider (-20% shock test) with verified environmental and financial checklists.
             </p>
           </div>
-          <span className="text-[10px] sm:text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#2c7a4b] border border-emerald-200 self-start sm:self-auto shrink-0">
-            GRADE A+ • 94/100
+          <span className="text-[12.5px] font-semibold text-[#1b5e3a] shrink-0">
+            Grade A+ • 94/100
           </span>
         </div>
         <ProjectFeasibilityCard />

@@ -160,13 +160,13 @@ export function CustomSandboxModal({
           </div>
 
           {/* Live Computed Results */}
-          <div className="p-5 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-3">
+          <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-bold text-emerald-900 font-mono uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-primary" />
+              <span className="text-[12.5px] font-semibold text-slate-900 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#1b5e3a]" />
                 Real-Time Feasibility Results
               </span>
-              <span className="text-[11px] font-mono font-bold text-emerald-800">
+              <span className="text-[11.5px] font-semibold text-[#1b5e3a] tabular-nums">
                 {result.utilizationPct}% Utilization
               </span>
             </div>
