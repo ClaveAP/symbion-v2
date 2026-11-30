@@ -42,7 +42,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
       </a>
 
       {/* Mobile Top Bar */}
-      <header className="fixed inset-x-0 top-0 z-40 flex h-14 items-center justify-between border-b border-slate-200 bg-white/95 backdrop-blur-md px-3 sm:px-4 shadow-xs lg:hidden select-none">
+      <header className="fixed inset-x-0 top-0 z-40 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 backdrop-blur-md px-4 shadow-xs lg:hidden select-none">
         {/* Left: Brand Logo & Title (Protected against shrinking) */}
         <Link href="/" className="flex items-center gap-2 shrink-0 group">
           <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0">
@@ -55,41 +55,33 @@ function ShellInner({ children }: { children: React.ReactNode }) {
               priority
             />
           </div>
-          <div className="flex flex-col leading-none">
-            <div className="flex items-center gap-1">
-              <span className="text-[13.5px] sm:text-[14px] font-bold text-slate-900 tracking-tight">
-                Symbion
-              </span>
-              <span className="text-[9.5px] font-mono text-[#2c7a4b] font-bold">
-                v2.0
-              </span>
-            </div>
-            <span className="text-[9px] font-mono text-slate-400 uppercase tracking-wider font-semibold mt-0.5 hidden sm:block">
-              Decision Engine
+          <div className="flex items-baseline gap-1.5 leading-none">
+            <span className="text-[15px] font-bold text-slate-900 tracking-tight">
+              Symbion
+            </span>
+            <span className="text-[10.5px] text-slate-400 font-medium">
+              v2.0
             </span>
           </div>
         </Link>
 
-        {/* Right: Currency Toggle + Profile Avatar + Navigation Menu */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Mobile Currency Switcher (compact format to avoid crowding) */}
+        {/* Right: Currency Toggle + Account Menu + Navigation Menu */}
+        <div className="flex items-center gap-2 shrink-0">
           <CurrencyToggle
             currentCurrency={currency}
             onCurrencyChange={setCurrency}
             compact
           />
 
-          {/* Mobile Profile Menu */}
           <UserProfileMenu compact />
 
-          {/* Mobile Navigation Toggle */}
           <button
             type="button"
             onClick={() => setIsNavigationOpen((open) => !open)}
             aria-controls="application-navigation"
             aria-expanded={isNavigationOpen}
             aria-label={isNavigationOpen ? "Close navigation" : "Open navigation"}
-            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 transition-colors cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b5e3a] transition-colors cursor-pointer"
           >
             {isNavigationOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
           </button>
@@ -115,34 +107,34 @@ function ShellInner({ children }: { children: React.ReactNode }) {
       <Header />
 
       {/* Main Analytical Content Workspace */}
-      <div className="flex min-w-0 flex-1 flex-col pt-14 lg:pl-64 lg:pt-14">
+      <div className="flex min-w-0 flex-1 flex-col pt-16 lg:pl-64 lg:pt-16">
         {/* Logged-out Demo Session Alert Banner */}
         {isLoggedOut && (
-          <div className="mx-4 mt-3 sm:mx-6 md:mx-8 p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-amber-900 flex flex-wrap items-center justify-between gap-3 text-[12.5px] shadow-xs animate-in fade-in-50 duration-200">
+          <div className="mx-4 mt-4 sm:mx-6 lg:mx-10 p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-amber-900 flex flex-wrap items-center justify-between gap-3 text-[12.5px] shadow-xs">
             <div className="flex items-center gap-2">
               <AlertCircle className="h-4 w-4 text-amber-700 shrink-0" />
               <span>
-                <strong>Session Inactive:</strong> You have logged out of the demonstration session. Authentication provider configuration will follow in the next phase.
+                <strong>Session Inactive:</strong> Choose a demo profile to continue.
               </span>
             </div>
             <div className="flex items-center gap-2">
               <Link
                 href="/login"
-                className="px-3 py-1.5 rounded-lg bg-[#2c7a4b] hover:bg-[#23613c] text-white font-bold text-[11.5px] transition-colors shadow-xs flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-lg bg-[#1b5e3a] hover:bg-[#14482c] text-white font-medium text-[12px] transition-colors flex items-center gap-1.5 whitespace-nowrap"
               >
-                <span>Sign In (Login) →</span>
+                <span>Sign In</span>
               </Link>
               <button
                 type="button"
                 onClick={() => login("regional_partner")}
-                className="px-2.5 py-1 rounded-lg bg-white border border-amber-300 hover:bg-amber-100/60 text-amber-900 font-semibold text-[11.5px] transition-colors shadow-xs"
+                className="px-2.5 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100/60 text-amber-900 font-medium text-[12px] transition-colors"
               >
                 Partner
               </button>
               <button
                 type="button"
                 onClick={() => login("estate_administrator")}
-                className="px-2.5 py-1 rounded-lg bg-white border border-amber-300 hover:bg-amber-100/60 text-amber-900 font-semibold text-[11.5px] transition-colors shadow-xs"
+                className="px-2.5 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100/60 text-amber-900 font-medium text-[12px] transition-colors"
               >
                 Admin
               </button>
@@ -151,7 +143,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
         )}
 
         {/* Dynamic Page Content */}
-        <main id="main-content" className="w-full min-w-0 max-w-[1550px] mx-auto p-3 sm:p-6 md:p-8">
+        <main id="main-content" className="w-full min-w-0 max-w-[1440px] mx-auto px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-8">
           {children}
         </main>
       </div>
