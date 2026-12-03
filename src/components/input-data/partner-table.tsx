@@ -34,7 +34,10 @@ export function PartnerTable({
   onDownloadRegistry,
 }: PartnerTableProps) {
   return (
-    <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+    <div
+      id="partner-registry"
+      className="scroll-mt-24 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4"
+    >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-3">
         <div>
           <h2 className="text-[16px] font-bold text-slate-900 tracking-tight">

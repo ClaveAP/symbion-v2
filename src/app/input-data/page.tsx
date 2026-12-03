@@ -18,6 +18,16 @@ export default function DataIntegrationHubPage() {
   const { isPartner, isAdmin } = useUserSession();
   const state = useInputData();
 
+  const handleViewVerifiedStreams = () => {
+    state.setSearchQuery("");
+    state.setFilterStatus("verified");
+    if (typeof window !== "undefined") {
+      document
+        .getElementById("partner-registry")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <div className="space-y-8 animate-fadeIn pb-10">
       {state.toastMessage && (
@@ -48,9 +58,19 @@ export default function DataIntegrationHubPage() {
               Autofill Subang Facility
             </button>
           )}
-          <span className="h-9 inline-flex items-center px-3 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 text-[12px] font-medium whitespace-nowrap">
+          <button
+            type="button"
+            onClick={handleViewVerifiedStreams}
+            aria-pressed={state.filterStatus === "verified"}
+            title="Jump to verified waste streams"
+            className={`h-9 inline-flex items-center px-3 rounded-lg border text-[12px] font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b5e3a] ${
+              state.filterStatus === "verified"
+                ? "bg-emerald-50 border-[#1b5e3a] text-[#1b5e3a]"
+                : "bg-slate-100 border-slate-200 text-slate-700 hover:bg-emerald-50/70 hover:border-[#1b5e3a]/40 hover:text-[#1b5e3a]"
+            }`}
+          >
             {state.verifiedPartnerCount} Verified Streams
-          </span>
+          </button>
           <a
             href="#form-section"
             className="h-9 bg-[#1b5e3a] text-white hover:bg-[#14482c] px-3.5 rounded-lg inline-flex items-center gap-1.5 text-[12.5px] font-medium transition-colors whitespace-nowrap"
